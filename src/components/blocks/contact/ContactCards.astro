@@ -12,6 +12,7 @@ import Row from '../../ui/Row.astro'
 import Col from '../../ui/Col.astro'
 // - UI
 import Card from '../../ui/cards/BasicCard.astro'
+import { contactLinks } from '../../../config/contactLinks'
 import { ui } from '../../../i18n/ui'
 
 // 	Props
@@ -20,7 +21,6 @@ type Props = {
 }
 const { classes } = Astro.props
 
-const path = new URL(Astro.request.url).pathname
 const lang = Astro.params.lang === 'en' ? 'en' : 'cs';
 const t = ui[lang].contact
 ---
@@ -34,19 +34,19 @@ const t = ui[lang].contact
 		<Col span="3">
 			<Card
 				title={t["Phone"]}
-				subtitle={`+420 732 171 923\n\n\n `}
+				subtitle={`${contactLinks.phoneLabel}\n\n\n `}
 				icon="phone"
 				classes="text-center dark:!bg-neutral-800/50"
-				link="/contact"
+				link={contactLinks.phone}
 			/>
 		</Col>
 		<Col span="3">
 			<Card
 				title="Email"
-				subtitle={`info.sonomyo@gmail.com\n\n\n `}
+				subtitle={`${contactLinks.email}\n\n\n `}
 				icon="at"
 				classes="text-center dark:!bg-neutral-800/50"
-				link="/contact"
+				link={`mailto:${contactLinks.email}`}
 			/>
 		</Col>
 		<Col span="3">
@@ -55,7 +55,7 @@ const t = ui[lang].contact
 				subtitle={"NATURDENT – ORTODONCIE s.r.o. \n Čerpadlová 1034/2a\n\n "}
 				icon="mail"
 				classes="text-center dark:!bg-neutral-800/50"
-				link="/contact"
+				link={contactLinks.map}
 			/>
 		</Col>
 		<Col span="3" classes="flex flex-col gap-6">
@@ -64,7 +64,7 @@ const t = ui[lang].contact
 				subtitle={t["SMblurb"]}
 				icon="message"
 				classes="text-center dark:!bg-neutral-800/50"
-				link="/contact"
+				link={`#${contactLinks.socialId}`}
 			/>
 		</Col>
 	</Row>

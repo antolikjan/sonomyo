@@ -1,3 +1,5 @@
+import { contactLinks } from './contactLinks'
+
 // Footer Navigation
 // ------------
 // Description: The footer navigation data for the website.
@@ -93,12 +95,12 @@ export const footerNavigationData: FooterData = {
 						subCategoryLink: '/contact'
 					},
 					{
-						subCategory: '+420 732 171 923',
-						subCategoryLink: ''
+						subCategory: contactLinks.phoneLabel,
+						subCategoryLink: contactLinks.phone
 					},
 					{
 						subCategory: 'Map',
-						subCategoryLink: 'https://maps.app.goo.gl/usXCzWQU5gcWHmua9'
+						subCategoryLink: contactLinks.map
 					},
 				
 				]
@@ -159,12 +161,12 @@ export const footerNavigationData: FooterData = {
 						subCategoryLink: '/contact'
 					},
 					{
-						subCategory: '+420 732 171 923',
-						subCategoryLink: ''
+						subCategory: contactLinks.phoneLabel,
+						subCategoryLink: contactLinks.phone
 					},
 					{
 						subCategory: 'Mapa',
-						subCategoryLink: 'https://maps.app.goo.gl/usXCzWQU5gcWHmua9'
+						subCategoryLink: contactLinks.map
 					},
 				]
 			}
