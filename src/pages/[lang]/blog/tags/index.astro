@@ -15,7 +15,7 @@ const posts = await getCollection('blog', ({ id, data }) =>
 )
 ---
 
-<Layout>
-  <Hero title="Tags" />
+<Layout title={lang === 'en' ? 'SonoMyo | Blog topics' : 'SonoMyo | Témata blogu'}>
+  <Hero title={lang === 'en' ? 'Topics' : 'Témata'} />
   <BlogPosts data={posts} lang={lang}/>
 </Layout>

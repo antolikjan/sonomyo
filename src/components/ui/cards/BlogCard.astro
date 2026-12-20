@@ -57,7 +57,7 @@ const {
 		tags && (
 			<div class="post-tags">
 				{tags.map((tag: string) => (
-					<Badge name={tag} link={`/${lang}/blog/tags/${encodeURIComponent(tag)}`} classes="capitalize" />
+					<Badge name={tag} link={`/${lang}/blog/tags/${encodeURIComponent(tag)}/`} classes="capitalize" />
 				))}
 			</div>
 		)

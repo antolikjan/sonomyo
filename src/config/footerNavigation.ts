@@ -115,7 +115,7 @@ export const footerNavigationData: FooterData = {
 		footerAbout: {
 			title: 'SonoMyo.',
 			aboutText:
-				'SonoMyo je myofunkční terapeutická praxe, specializující sa na ultrazvukem navádený biofeedback pro zefektívnění průběhu terapie.',
+				'SonoMyo je myofunkční terapeutická praxe, specializující se na ultrazvukem naváděný biofeedback pro zefektivnění průběhu terapie.',
 			logo: {
 				src: '/favicon.svg',
 				alt: 'Ultrazvukem navádená myofunkční terapie',
@@ -135,7 +135,7 @@ export const footerNavigationData: FooterData = {
 						subCategoryLink: '/faq'
 					},
 					{
-						subCategory: 'Cenník',
+						subCategory: 'Ceník',
 						subCategoryLink: '/pricing'
 					},
 				]

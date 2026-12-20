@@ -2,7 +2,7 @@
 title: 'What is the correct tongue-at-rest position?'
 pubDate: 2026-01-04T05:00:00Z
 description: ""
-author: 'Tanja Kocjnančič Antolík'
+author: 'Tanja Kocjančič Antolík'
 image: '/blog/post-01.png'
 heroImage: '/blog/post-01.png'
 tags: ['tongue', 'self-help']

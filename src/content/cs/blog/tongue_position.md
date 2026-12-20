@@ -2,7 +2,7 @@
 title: 'Jaká je správná klidová poloha jazyka?'
 pubDate: 2026-01-04T05:00:00Z
 description: ""
-autor: 'Tanja Kocjnančič Antolík'
+author: 'Tanja Kocjančič Antolík'
 image: '/blog/post-01.png'
 heroImage: '/blog/post-01.png'
 tags: ['jazyk', 'svépomoc']

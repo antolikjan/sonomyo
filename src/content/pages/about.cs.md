@@ -1,7 +1,7 @@
 ---
 title: "Tanja Kocjančič, PhD "
 ---
-Řeč je jednou z nejkomplexnějších a nejčastějších lidských činností, nezbytnou pro vyjadřování našich nápadů, přání, starostí… Přijde mi fascinující, že o tom, *jak* mluvíme, většinou vůbec nemusíme přemýšlet. Až dokud nenastane proucha. Problémy s řečí, ať už v mateřském nebo cizím jazyce, vedou ke sníženému porozumění tomu, co jsme řekli, a mohou výrazně omezit komunikaci s ostatními. Naštěstí lze téměř všechny poruchy řeči zlepšit a často je možné je zcela odstranit. Jsem nesmírně ráda, že mohu být součástí tohoto procesu.
+Řeč je jednou z nejkomplexnějších a nejčastějších lidských činností, nezbytnou pro vyjadřování našich nápadů, přání, starostí… Přijde mi fascinující, že o tom, *jak* mluvíme, většinou vůbec nemusíme přemýšlet. Až dokud nenastane porucha. Problémy s řečí, ať už v mateřském nebo cizím jazyce, vedou ke sníženému porozumění tomu, co jsme řekli, a mohou výrazně omezit komunikaci s ostatními. Naštěstí lze téměř všechny poruchy řeči zlepšit a často je možné je zcela odstranit. Jsem nesmírně ráda, že mohu být součástí tohoto procesu.
 
 ## Vzdělání
 
@@ -9,7 +9,7 @@ title: "Tanja Kocjančič, PhD "
 
 **MSc v klinické lingvistice**, Univerzita v Postupimi, Německo.
 
-**BA v logopedii a surdopedagogike**, Univerzita v Lublani, Slovinsko.
+**BA v logopedii a surdopedagogice**, Univerzita v Lublani, Slovinsko.
 
 ## Pracovní zkušenosti
 

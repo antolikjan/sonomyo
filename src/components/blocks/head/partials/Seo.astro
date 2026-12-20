@@ -25,7 +25,8 @@ const pathname = Astro.url.pathname // e.g. "/cs/about/" or "/en/about/"
 const site = Astro.site ?? new URL("https://www.sonomyo.cz/")
 
 const stripLocale = (p: string) => p.replace(/^\/(cs|en)(\/|$)/, "/")
-const basePath = stripLocale(pathname) // e.g. "/about/" or "/"
+// Tag names differ per language: point alternates of a tag page to the tag list
+const basePath = stripLocale(pathname).replace(/^\/blog\/tags\/.+$/, "/blog/tags/") // e.g. "/about/" or "/"
 
 const csPath = `/cs${basePath}`.replace(/\/+$/, "/")
 const enPath = `/en${basePath}`.replace(/\/+$/, "/")
