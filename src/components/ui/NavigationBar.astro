@@ -40,7 +40,8 @@ const t = ui[lang]
 
 const href = (p: string) => localizePath(p, lang)
 const otherLang = lang === 'en' ? 'cs' : 'en'
-const switchLangHref = localizePath(Astro.url.pathname.replace(/^\/(cs|en)/, ''), otherLang)
+// Tag names differ per language, so a tag page switches to the other language's tag list
+const switchLangHref = localizePath(Astro.url.pathname.replace(/^\/(cs|en)/, '').replace(/^\/blog\/tags\/.+$/, '/blog/tags/'), otherLang)
 
 // Type assertion for navActions to ensure type safety
 const savedNavActions = navActions.map((action) => ({
@@ -56,7 +57,7 @@ const savedNavActions = navActions.map((action) => ({
 		<nav aria-label="main navigation" role="navigation" class="header__nav">
 			<!-- Logo -->
 			<a href="/" class="header__logo">
-				<img src={logo.src} alt={logo.alt} width="348" height="348" />
+				<img src={lang === 'en' ? logo.src : '/sonomyo_logo_cz.svg'} alt={lang === 'en' ? logo.alt : 'SonoMyo: myofunkční terapie s pomocí ultrazvuku'} width="348" height="348" />
 				<span>{logo.text}</span>
 			</a>
 

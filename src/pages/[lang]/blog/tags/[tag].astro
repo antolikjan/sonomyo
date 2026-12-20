@@ -10,30 +10,29 @@ export async function getStaticPaths() {
 
   const allPosts = await getCollection('blog', ({ data }) => !data.draft)
 
-  // union of tags across BOTH languages
-  const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags ?? []))]
-
-  return langs.flatMap((lang) =>
-    allTags.map((tag) => {
+  // tags of each language only (Astro encodes the URL itself)
+  return langs.flatMap((lang) => {
+    const langPosts = allPosts.filter((p) => p.id.startsWith(`${lang}/blog/`))
+    const langTags = [...new Set(langPosts.flatMap((p) => p.data.tags ?? []))]
+    return langTags.map((tag) => {
       const postsInLang = allPosts.filter(
         (p) => p.id.startsWith(`${lang}/blog/`) && (p.data.tags ?? []).includes(tag)
       )
 
       return {
-        params: { lang, tag: encodeURIComponent(tag) },
+        params: { lang, tag },
         props: { posts: postsInLang, tag }, // tag here is the display tag
       }
     })
-  )
+  })
 }
 
 const lang = Astro.params.lang === 'en' ? 'en' : 'cs'
-const tagFromUrl = decodeURIComponent(Astro.params.tag)
-const { posts } = Astro.props
+const { posts, tag: tagFromUrl } = Astro.props
 
 const header = {
-  title: `Posts about <br><strong>${tagFromUrl}</strong>`,
-  text: posts.length ? '' : 'No posts for this tag in this language (yet).',
+  title: lang === 'en' ? `Posts about <br><strong>${tagFromUrl}</strong>` : `Články na téma <br><strong>${tagFromUrl}</strong>`,
+  text: posts.length ? '' : lang === 'en' ? 'No posts for this tag in this language (yet).' : 'K tomuto tématu zatím nejsou žádné články.',
 }
 ---
 <Layout title={`Sonomyo | ${tagFromUrl}`}>
@@ -43,7 +42,7 @@ const header = {
     <BlogPosts data={posts} lang={lang} />
   ) : (
     <div class="mx-auto max-w-3xl px-6 pb-12">
-      <a class="text-primary-700 underline" href={`/${lang}/blog`}>Back to blog</a>
+      <a class="text-primary-700 underline" href={`/${lang}/blog`}>{lang === 'en' ? 'Back to blog' : 'Zpět na blog'}</a>
     </div>
   )}
 </Layout>

@@ -42,10 +42,10 @@ const lang = Astro.params.lang === 'en' ? 'en' : 'cs'
 				{
 					author ? (
 						<p class="page-header__text">
-							{lang === 'en' ? 'Written by' : 'Autor'}, {author} {publishDate && 'on ' + publishDate}
+							{lang === 'en' ? 'Written by' : 'Autor:'} {author}{publishDate && (lang === 'en' ? ' on ' : ', ') + publishDate}
 						</p>
 					) : (
-						publishDate && <p class="page-header__text">{lang === 'en' ? 'Published on' : 'Pubklikováno'}, {publishDate}</p>
+						publishDate && <p class="page-header__text">{lang === 'en' ? 'Published on' : 'Publikováno'} {publishDate}</p>
 					)
 				}
 			</header>
@@ -53,7 +53,7 @@ const lang = Astro.params.lang === 'en' ? 'en' : 'cs'
 				tags && (
 					<div class="post-header__tags">
 						{tags.map((tag: string) => (
-							<Badge name={tag} link={`/${lang}/blog/tags/${encodeURIComponent(tag)}`} classes="capitalize" />
+							<Badge name={tag} link={`/${lang}/blog/tags/${encodeURIComponent(tag)}/`} classes="capitalize" />
 						))}
 					</div>
 				)

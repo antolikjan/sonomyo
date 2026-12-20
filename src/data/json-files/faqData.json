@@ -70,7 +70,7 @@
 		}
 	},
 	"cs" : {
-		"title" : "Otázky a Odpvědi",
+		"title" : "Otázky a odpovědi",
 		"text" : "",
 		"faq_groups" : {
 			"common" : {
@@ -80,7 +80,7 @@
 						[
 							{
 								"question": "Spolupracujete se zdravotní pojišťovnou?",
-								"reply": "Ne. Se zdravotními pojišťovnami smlouvy nemáme, na terapie které naše praxe provádi ani zdravotní pojišťovna nepřispívá. Věříme, že Vám tuto skutečnost vynahradíme naším přístupem a vysoce odbornou péčí o Vaše zdraví.",
+								"reply": "Ne. Se zdravotními pojišťovnami smlouvy nemáme, na terapie které naše praxe provádí ani zdravotní pojišťovna nepřispívá. Věříme, že Vám tuto skutečnost vynahradíme naším přístupem a vysoce odbornou péčí o Vaše zdraví.",
 								"open": false
 							},
 							{
@@ -89,7 +89,7 @@
 								"open": false
 							},
 							{
-								"question": "Co je orálni myofunkční terapie?",
+								"question": "Co je orální myofunkční terapie?",
 								"reply": "Orální myofunkční terapie je soubor cvičení a behaviorálních tréninků, které pomáhají zlepšit fungování jazyka, rtů, čelisti a obličejových svalů – často na podporu správného dýchání, polykání, řeči a držení těla v ústech (například udržení jazyka na patře a rtů zavřených).",
 								"open": false
 							},

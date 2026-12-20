@@ -23,10 +23,11 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang === 'en' ? 'en' : 'cs';
+const pageTitle = lang === 'en' ? SEO.title : 'SonoMyo | Často kladené otázky'
 const data = faqData[lang];
 ---
 
-<Layout title={SEO.title} description={SEO.description}>
+<Layout title={pageTitle} description={SEO.description}>
 	<Hero title={data["title"]} text={data["text"]} />
 	<FAQ
 		title={data["faq_groups"]["common"]["title"]}

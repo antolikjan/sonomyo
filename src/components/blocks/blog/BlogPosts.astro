@@ -30,12 +30,13 @@ const toSlug = (id: string) => id.replace(`${lang}/blog/`, '')
         <Post
           link={`/${lang}/blog/${toSlug(post.id)}`}
           title={post.data.title}
-          subtitle={`By ${post.data.author} on ${new Date(post.data.pubDate).toLocaleDateString(
+          subtitle={`${lang === 'en' ? 'By' : 'Autor:'} ${post.data.author}, ${new Date(post.data.pubDate).toLocaleDateString(
             lang === 'cs' ? 'cs-CZ' : 'en-US',
             { year: 'numeric', month: 'long', day: 'numeric' }
           )}`}
           image={post.data.image}
           tags={post.data.tags}
+          lang={lang}
         >
           {post.data.description}
         </Post>

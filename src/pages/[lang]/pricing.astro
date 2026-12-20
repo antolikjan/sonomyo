@@ -21,6 +21,7 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang === 'en' ? 'en' : 'cs';
+const pageTitle = lang === 'en' ? SEO.title : 'SonoMyo | Ceník'
 
 const header = {
 		title: Astro.params.lang === 'en' ? 'Prices of our services:' : 'Ceník našich služeb:',
@@ -28,7 +29,7 @@ const header = {
 	}
 ---
 
-<Layout title={SEO.title} description={SEO.description}>
+<Layout title={pageTitle} description={SEO.description}>
 	<Hero title={header.title} text={header.text} />
 	<Price />
 </Layout>

@@ -24,13 +24,13 @@ const isAllActive = currentPath === `/${lang}/blog` || currentPath === `/${lang}
 <div class="tags">
   <Badge
     link={`/${lang}/blog`}
-    name="All"
+    name={lang === 'en' ? 'All' : 'Vše'}
     type={isAllActive ? 'primary' : 'neutral'}
   />
 
   {tags.map((tag) => (
     <Badge
-      link={`/${lang}/blog/tags/${encodeURIComponent(tag)}`}
+      link={`/${lang}/blog/tags/${encodeURIComponent(tag)}/`}
       name={tag}
       type={currentTag === tag ? 'primary' : 'neutral'}
     />

@@ -25,9 +25,11 @@ export function getStaticPaths() {
   ];
 }
 
+const lang = Astro.params.lang === 'en' ? 'en' : 'cs'
+const pageTitle = lang === 'en' ? SEO.title : 'SonoMyo | Stránka nenalezena'
 ---
 
-<Layout title={SEO.title} description={SEO.description}>
+<Layout title={pageTitle} description={SEO.description}>
 	<Section>
 		<Row flex classes="text-center">
 			<Col span="2" />
@@ -138,7 +140,7 @@ export function getStaticPaths() {
 			<Col span="2" />
 			<Col span="8">
 				<Spacer size="2" desktopSize="4" />
-				<Button link="/"> Return to homepage <Icon name="long-arrow-right" /> </Button>
+				<Button link={`/${lang}/`}> {lang === 'en' ? 'Return to homepage' : 'Zpět na úvod'} <Icon name="long-arrow-right" /> </Button>
 			</Col>
 			<Col span="2" />
 		</Row>

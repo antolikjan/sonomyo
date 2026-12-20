@@ -23,7 +23,7 @@ import handshake from '../../assets/images/handshake.png'
 
 // - SEO
 const SEO = {
-	title: 'Sonomyo | Ulrasound guided myofunctional therapy practice.',
+	title: 'Sonomyo | Ultrasound guided myofunctional therapy practice.',
 	description:
 		'Sonomyo is a ulrasound guided myofunctional therapy practice.'
 }
@@ -36,11 +36,12 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang === 'en' ? 'en' : 'cs';
+const pageTitle = lang === 'en' ? SEO.title : 'SonoMyo | Myofunkční terapie s ultrazvukovým biofeedbackem'
 const t = ui[lang].index
 
 ---
 
-<Layout title={SEO.title} description={SEO.description}>
+<Layout title={pageTitle} description={SEO.description}>
 	<Testimonial bg={testimonialBackground} bgPosition="right" />
 	<HighlightBlock image={smiling_girl} title={t["about_title"]} text={t["about_text"]} />
 	<Spacer size="12" desktopSize="24"/>

@@ -55,7 +55,7 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData[lang]
 			<div class="footer__sub-cols">
 				<div class="footer__sub-col">{subFooter.copywriteText}</div>
 				<nav id={contactLinks.socialId} aria-labelledby="footer-social-links-dark" class="footer__sub-col text-right">
-					<h2 class="sr-only" id="footer-social-links-dark">Social Media Links</h2>
+					<h2 class="sr-only" id="footer-social-links-dark">{lang === 'en' ? 'Social Media Links' : 'Sociální sítě'}</h2>
 					<ul>
 						{
 							socialLinks.map((social) => (
