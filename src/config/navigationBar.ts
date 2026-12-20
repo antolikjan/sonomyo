@@ -34,7 +34,7 @@ export interface NavData {
 export const navigationBarData: NavData = {
 	logo: {
 		src: '/sonomyo_logo_en.svg',
-		alt: 'Ultasound guided myfunctional therapy',
+		alt: 'SonoMyo – ultrasound guided myofunctional therapy',
 		text: ''
 	},
 	navItems: [

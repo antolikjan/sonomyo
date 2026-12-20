@@ -6,10 +6,12 @@ import Layout from '../../layouts/Layout.astro'
 import FormHero from '../../components/blocks/hero/ContactHero.astro'
 import ContactCards from '../../components/blocks/contact/ContactCards.astro'
 import { ui } from '../../i18n/ui'
+import { getSeo } from '../../config/seo'
 
 
 const lang = Astro.params.lang === 'en' ? 'en' : 'cs';
 const t = ui[lang].contact
+const seo = getSeo('contact', lang)
 
 export function getStaticPaths() {
   return [
@@ -19,7 +21,7 @@ export function getStaticPaths() {
 }
 ---
 
-<Layout title={t['title']} description={t['description']}>
+<Layout title={seo.title} description={seo.description}>
 	<FormHero
 		title={t['header']}
 		text=""

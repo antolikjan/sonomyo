@@ -3,6 +3,7 @@ import Layout from '../../../../layouts/Layout.astro'
 import Hero from '../../../../components/blocks/hero/PageHeader.astro'
 import BlogPosts from '../../../../components/blocks/blog/BlogPosts.astro'
 import { getCollection } from 'astro:content'
+import { getSeo } from '../../../../config/seo'
 
 export async function getStaticPaths() {
   return ['cs', 'en'].map((lang) => ({ params: { lang } }))
@@ -15,7 +16,7 @@ const posts = await getCollection('blog', ({ id, data }) =>
 )
 ---
 
-<Layout title={lang === 'en' ? 'SonoMyo | Blog topics' : 'SonoMyo | Témata blogu'}>
+<Layout title={getSeo('blogTags', lang).title} description={getSeo('blogTags', lang).description}>
   <Hero title={lang === 'en' ? 'Topics' : 'Témata'} />
   <BlogPosts data={posts} lang={lang}/>
 </Layout>

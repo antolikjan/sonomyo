@@ -21,9 +21,9 @@ export interface Config {
 }
 
 export const configData: Config = {
-	siteTitle: 'Sonoymyo. Ultasound guided myfunctional therapy.',
+	siteTitle: 'SonoMyo | Myofunkční terapie Praha',
 	siteDescription:
-		'Sonomyo is a myfunctional therapy practice using ultrasound as biofeedback for speeding up and ehancing the therapy progress.',
+		'SonoMyo je praxe orální myofunkční terapie v Praze 9, která využívá ultrazvukový biofeedback k urychlení a zefektivnění terapie.',
 	ogImage: '/favicon.svg',
 	logo: {
 		src: '/sonomyo_logo_en.svg',

@@ -13,11 +13,23 @@ import BlogPostHero from '../components/blocks/blog/BlogPostHero.astro'
 // - SEO
 const SEO = {
 	title: `${frontmatter.title} | SonoMyo`,
-	description: `${frontmatter.description}`
+	description: frontmatter.description || ''
 }
 ---
 
-<Layout title={SEO.title} description={SEO.description}>
+<Layout
+	title={SEO.title}
+	description={SEO.description}
+	ogImage={frontmatter.heroImage || frontmatter.image}
+	article={{
+		title: frontmatter.title,
+		description: frontmatter.description,
+		image: frontmatter.heroImage || frontmatter.image,
+		author: frontmatter.author,
+		datePublished: frontmatter.pubDate,
+		dateModified: frontmatter.updatedDate
+	}}
+>
 	<BlogPostHero
 		tags={frontmatter.tags}
 		title={frontmatter.title}

@@ -4,15 +4,11 @@ import Hero from '../../../components/blocks/hero/PageHeader.astro'
 import BlogPosts from '../../../components/blocks/blog/BlogPosts.astro'
 import { getCollection } from 'astro:content'
 import { ui } from '../../../i18n/ui'
-
-const SEO = {
-  title: 'SonoMyo | Blog',
-  description:
-    'Explore news, stories and insights from the world of myofunctional therapy, speech therapy and science.'
-}
+import { getSeo } from '../../../config/seo'
 
 const lang = Astro.params.lang === 'en' ? 'en' : 'cs'
 const t = ui[lang].blog
+const seo = getSeo('blog', lang)
 
 
 const header = {
@@ -35,7 +31,7 @@ const posts = await getCollection('blog', ({ id, data }) =>
 )
 ---
 
-<Layout title={SEO.title} description={SEO.description}>
+<Layout title={seo.title} description={seo.description}>
   <Hero title={header.title} text={header.text} />
   <BlogPosts data={posts} lang={lang}/>
 </Layout>

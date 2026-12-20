@@ -6,6 +6,7 @@ import GoogleTagManagerHead from '../../scripts/googleTagManagerHead.astro'
 import GoogleSearchConsole from '../../scripts/googleSearchConsole.astro'
 // Partials
 import Seo from './partials/Seo.astro'
+import StructuredData from './partials/StructuredData.astro'
 // Data
 import { configData } from '../../../config/config'
 
@@ -19,6 +20,14 @@ type Props = {
 	ogImage?: string
 	canonical?: boolean
 	noindex?: boolean
+	article?: {
+		title: string
+		description?: string
+		image?: string
+		author?: string
+		datePublished?: Date
+		dateModified?: Date
+	}
 }
 // Page Metadata
 const {
@@ -26,8 +35,11 @@ const {
 	description = configData.siteDescription,
 	ogImage = configData.ogImage,
 	canonical = configData.canonical,
-	noindex = configData.noindex
+	noindex = configData.noindex,
+	article
 } = Astro.props
+const lang = Astro.params.lang === 'en' ? 'en' : 'cs'
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://www.sonomyo.cz/').toString()
 ---
 
 <head>
@@ -42,9 +54,11 @@ const {
 		ogImage={ogImage}
 		canonical={canonical}
 		noindex={noindex}
+		ogType={article ? 'article' : 'website'}
 	/>
+	{!noindex && <StructuredData lang={lang} title={title} description={description} pageUrl={pageUrl} article={article} />}
 	<link rel="icon" href={configData.logo.src} type="image/svg+xml" />
-	<link rel="sitemap" href="/sonomyo/sitemap-index.xml" />
+	<link rel="sitemap" href="/sitemap-index.xml" />
 	<meta name="generator" content={Astro.generator} />
 	<meta name="theme-color" content="#134e4a" />
 	<ClientRouter fallback="swap" />

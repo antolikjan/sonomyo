@@ -6,10 +6,10 @@ export const languages = {
 export const ui = {
   cs: {
     index : {
-      'topblurb' : 'Myofunkční terapie pomocí ultrazvukového bio-feedbacku',
+      'topblurb' : 'Myofunkční terapie v Praze s pomocí ultrazvukového biofeedbacku',
       'book' : 'Rezervace',
       'about_title' : '<strong>SonoMyo</strong>: jazyk na správném místě',
-      'about_text' : 'Byli byste překvapeni jak moc mohou každodenní návyky a pohybové vzorce rtů a jazyka ovlivnit způsob, jakým dýcháme, jíme, rosteme a cítíme se. Náš cíl je jednoduchý: pomoci vám nebo vašemu dítěti vybudovat si zdravé motorické návyky jazyka a úst, které vydrží – krok za krokem a s povzbuzením na cestě.',
+      'about_text' : 'Byli byste překvapeni jak moc mohou každodenní návyky a pohybové vzorce rtů a jazyka ovlivnit způsob, jakým dýcháme, jíme, rosteme a cítíme se. Náš cíl je jednoduchý: pomoci vám nebo vašemu dítěti vybudovat si zdravé motorické návyky jazyka a úst, které vydrží – krok za krokem a s povzbuzením na cestě.<br><br>Naše ordinace orální myofunkční terapie se nachází v <strong>Praze 9 – Vysočanech</strong>. Krátkou úvodní konzultaci nabízíme také online.',
       'remote_consultation_title' : 'Online konzultace',
       'remote_consultation_text' : 'Nejste si jisti, zda-li je terapie pro vás? Poradíme vám bez nutnosti osobní návštěvy.',
       'inperson_consultation_title' : 'Osobně',
@@ -49,7 +49,7 @@ export const ui = {
     contact : {
         'firstN' : 'Jméno',
         'lastN' : 'Příjmení',
-        'example_email' : 'jemno@vasemail.cz',
+        'example_email' : 'jmeno@vasemail.cz',
         'phone_number' : "telefonní číslo",
         'YourMessage' : 'Vaše zpráva',
         'Submit' : 'Odeslat',
@@ -113,10 +113,10 @@ export const ui = {
   },
   en: {
     index : {
-      'topblurb' : 'Ultrasound bio-feedback aided myofunctional therapy',
+      'topblurb' : 'Myofunctional therapy in Prague aided by ultrasound biofeedback',
       'book' : 'Book appointment',
       'about_title' : '<strong>SonoMyo</strong>: tongue in the right place',
-      'about_text' : 'Many people are surprised to learn how much everyday habits and muscle patterns of mouth and tongue can affect the way we breathe, eat, grow, and feel. Our goal is simple: help you or your child build healthy mouth and tongue muscle habits that last—one step at a time, with plenty of encouragement along the way.',
+      'about_text' : 'Many people are surprised to learn how much everyday habits and muscle patterns of mouth and tongue can affect the way we breathe, eat, grow, and feel. Our goal is simple: help you or your child build healthy mouth and tongue muscle habits that last—one step at a time, with plenty of encouragement along the way.<br><br>Our oral myofunctional therapy practice is located in <strong>Prague 9 – Vysočany</strong>, and therapy is available in Czech and English. A short first consultation is also available online.',
       'remote_consultation_title' : 'Online consultation',
       'remote_consultation_text' : 'You aren\'t sure if the therapy is for you? Or you would like an advise? We can consult without the need of in person visit.',
       'inperson_consultation_title' : 'In person',

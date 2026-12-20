@@ -1,14 +1,14 @@
 ---
 title: 'What is the correct tongue-at-rest position?'
 pubDate: 2026-01-04T05:00:00Z
-description: ""
+description: "Where should your tongue rest? The correct position of the tongue tip and body, lips and jaw, nasal breathing, and why tongue rest posture matters."
 author: 'Tanja Kocjančič Antolík'
 image: '/blog/post-01.png'
 heroImage: '/blog/post-01.png'
 tags: ['tongue', 'self-help']
 ---
 
-![aa](/blog/post-01.png)
+![Correct tongue-at-rest position](/blog/post-01.png)
 
 The tongue-at-rest position describes the position of the tongue outside of any activity. Throughout the day (and night), the tongue is one of the busiest parts of our body. We use it for speech, but also for chewing, swallowing food, drinks, and saliva. The quality and effectiveness of speaking, chewing, and swallowing greatly depend on tongue activity. **However, the tongue has a very important function even when it doesn’t do anything - at rest.**
 

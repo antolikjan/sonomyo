@@ -4,6 +4,7 @@ import Section from '../../components/ui/Section.astro';
 import Row from '../../components/ui/Row.astro';
 import Col from '../../components/ui/Col.astro';
 import { ui } from '../../i18n/ui'
+import { getSeo } from '../../config/seo'
 
 
 import { getEntry, render } from 'astro:content';
@@ -12,12 +13,12 @@ import { strictObject } from 'astro:schema';
 // Get the "about" entry from the "pages" collection
 const lang = Astro.params.lang === 'en' ? 'en' : 'cs';
 const t = ui[lang].about
+const seo = getSeo('about', lang)
 
 
 import { getCollection } from 'astro:content';
 
 const entries = await getCollection('pages');
-console.log('PAGES IDS:', entries.map(e => e.id));
 
 const entry = await getEntry('pages',`about${lang}`);
 
@@ -39,7 +40,7 @@ export function getStaticPaths() {
 
 ---
 
-<Layout title={frontmatter.title}>
+<Layout title={seo.title} description={seo.description}>
   <!-- Top section: photo + name + blurb -->
   <Section classes="py-16">
     <Row classes="items-center gap-8">
