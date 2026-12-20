@@ -2,6 +2,7 @@
 // Components
 // - Layout
 import Layout from '../../layouts/Layout.astro'
+import { getSeo } from '../../config/seo'
 import Section from '../../components/ui/Section.astro'
 import Row from '../../components/ui/Row.astro'
 import Col from '../../components/ui/Col.astro'
@@ -11,12 +12,6 @@ import Button from '../../components/ui/Button.astro'
 import { Icon } from 'astro-icon/components'
 
 // Content
-// - SEO
-const SEO = {
-	title: 'Oops! Sonomyo Lost the Trail - Page Not Found',
-	description:
-		" Looks like we chased our tail and lost the page. Don't worry, let's get you back on the Sonomyo trail!"
-}
 
 export function getStaticPaths() {
   return [
@@ -26,10 +21,10 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang === 'en' ? 'en' : 'cs'
-const pageTitle = lang === 'en' ? SEO.title : 'SonoMyo | Stránka nenalezena'
+const seo = getSeo('notFound', lang)
 ---
 
-<Layout title={pageTitle} description={SEO.description}>
+<Layout title={seo.title} description={seo.description} noindex>
 	<Section>
 		<Row flex classes="text-center">
 			<Col span="2" />

@@ -49,10 +49,10 @@ export const footerNavigationData: FooterData = {
 		footerAbout: {
 			title: 'SonoMyo.',
 			aboutText:
-				'SonoMyo is a myfunctional therapy practice specialising in ultrasound biofeedback to speed up and ehance the therapy progress.',
+				'SonoMyo is a myofunctional therapy practice in Prague specialising in ultrasound biofeedback to speed up and enhance the therapy progress.',
 			logo: {
 				src: '/favicon.svg',
-				alt: 'Ultasound guided myfunctional therapy',
+				alt: 'SonoMyo – ultrasound guided myofunctional therapy',
 				text: 'SonoMyo.'
 			}
 		},
@@ -115,10 +115,10 @@ export const footerNavigationData: FooterData = {
 		footerAbout: {
 			title: 'SonoMyo.',
 			aboutText:
-				'SonoMyo je myofunkční terapeutická praxe, specializující se na ultrazvukem naváděný biofeedback pro zefektivnění průběhu terapie.',
+				'SonoMyo je myofunkční terapeutická praxe v Praze, specializující se na ultrazvukem naváděný biofeedback pro zefektivnění průběhu terapie.',
 			logo: {
 				src: '/favicon.svg',
-				alt: 'Ultrazvukem navádená myofunkční terapie',
+				alt: 'SonoMyo – ultrazvukem naváděná myofunkční terapie',
 				text: 'SonoMyo.'
 			}
 		},

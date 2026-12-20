@@ -35,7 +35,10 @@ const header = {
   text: posts.length ? '' : lang === 'en' ? 'No posts for this tag in this language (yet).' : 'K tomuto tématu zatím nejsou žádné články.',
 }
 ---
-<Layout title={`Sonomyo | ${tagFromUrl}`}>
+<Layout
+  title={lang === 'en' ? `Posts about ${tagFromUrl} | SonoMyo blog` : `Články na téma ${tagFromUrl} | SonoMyo blog`}
+  description={lang === 'en' ? `SonoMyo blog posts about ${tagFromUrl}: myofunctional therapy and speech science.` : `Články blogu SonoMyo na téma ${tagFromUrl}: myofunkční terapie a logopedie.`}
+>
   <Hero title={header.title} text={header.text} />
 
   {posts.length ? (

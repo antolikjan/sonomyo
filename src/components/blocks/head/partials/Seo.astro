@@ -16,9 +16,11 @@ type Props = {
 	ogImage?: string
 	canonical?: boolean
 	noindex?: boolean
+	ogType?: string
 }
 
-const { title, description, ogImage, canonical, noindex } = Astro.props
+const { title, description, ogImage, canonical, noindex, ogType = 'website' } = Astro.props
+const lang = Astro.params.lang === 'en' ? 'en' : 'cs'
 
 // Build canonical + hreflang URLs from the current pathname
 const pathname = Astro.url.pathname // e.g. "/cs/about/" or "/en/about/"
@@ -34,27 +36,35 @@ const enPath = `/en${basePath}`.replace(/\/+$/, "/")
 const canonicalUrl = new URL(pathname, site).toString()
 const csUrl = new URL(csPath, site).toString()
 const enUrl = new URL(enPath, site).toString()
+// Social previews need an absolute URL to a bitmap image (SVG is not supported)
+const ogImageUrl = new URL(ogImage && !ogImage.endsWith('.svg') ? ogImage : `/og-${lang}.jpg`, site).toString()
 ---
 
 <Fragment>
 	<title>{title}</title>
 	<meta name="description" content={description} />
-	<meta property="og:type" content="website" />
-	<meta property="og:url" content={Astro.url} />
+	<meta property="og:type" content={ogType} />
+	<meta property="og:site_name" content="SonoMyo" />
+	<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'cs_CZ'} />
+	<meta property="og:locale:alternate" content={lang === 'en' ? 'cs_CZ' : 'en_US'} />
+	<meta property="og:url" content={canonicalUrl} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
-	<meta property="og:image" content={ogImage} />
+	<meta property="og:image" content={ogImageUrl} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
 	<meta property="twitter:card" content="summary_large_image" />
-	<meta property="twitter:url" content={Astro.url} />
+	<meta property="twitter:url" content={canonicalUrl} />
 	<meta property="twitter:title" content={title} />
 	<meta property="twitter:description" content={description} />
-	<meta property="twitter:image" content={ogImage} />
+	<meta property="twitter:image" content={ogImageUrl} />
 
 	{canonical && <link rel="canonical" href={canonicalUrl} item-prop="url" />}
-	{noindex && <meta name="robots" content="noindex,nofollow" />}
+	{noindex ? <meta name="robots" content="noindex,nofollow" /> : <meta name="robots" content="index,follow,max-image-preview:large" />}
 
 	<link rel="alternate" hreflang="cs" href={csUrl} />
 	<link rel="alternate" hreflang="en" href={enUrl} />
-	<link rel="alternate" hreflang="x-default" href={enUrl} />
+	<!-- The site's main audience is Czech, and / redirects to /cs/ -->
+	<link rel="alternate" hreflang="x-default" href={csUrl} />
 
 </Fragment>

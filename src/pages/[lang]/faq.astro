@@ -2,18 +2,13 @@
 // Components
 // - Layout
 import Layout from '../../layouts/Layout.astro'
+import { getSeo } from '../../config/seo'
 // - UI
 import Hero from '../../components/blocks/hero/PageHeader.astro'
 import FAQ from '../../components/blocks/FAQ/FaqSticky.astro'
 // Data
 import faqData from '../../data/json-files/faqData.json'
 
-// - SEO
-const SEO = {
-	title: 'Sonomyo | Get Your Questions Answered with a Smile',
-	description:
-		'Dive into the Sonomyo FAQ to get answers to all your questions about pricing, services, ultrasound tongue imaging and more. Discover how SonoMyo can improve your wellbeing.'
-}
 
 export function getStaticPaths() {
   return [
@@ -23,11 +18,11 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang === 'en' ? 'en' : 'cs';
-const pageTitle = lang === 'en' ? SEO.title : 'SonoMyo | Často kladené otázky'
+const seo = getSeo('faq', lang)
 const data = faqData[lang];
 ---
 
-<Layout title={pageTitle} description={SEO.description}>
+<Layout title={seo.title} description={seo.description}>
 	<Hero title={data["title"]} text={data["text"]} />
 	<FAQ
 		title={data["faq_groups"]["common"]["title"]}

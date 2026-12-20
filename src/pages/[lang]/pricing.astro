@@ -2,16 +2,11 @@
 // Components
 // - Layout
 import Layout from '../../layouts/Layout.astro'
+import { getSeo } from '../../config/seo'
 // - UI
 import Hero from '../../components/blocks/hero/PageHeader.astro'
 import Price from '../../components/blocks/pricing/PricingColumns.astro'
 
-// - SEO
-const SEO = {
-	title: 'Sonomyo | check out our pricing',
-	description:
-		'The pricing of services provided by the Sonomyo myfunctional therapy practice.'
-}
 
 export function getStaticPaths() {
   return [
@@ -21,7 +16,7 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang === 'en' ? 'en' : 'cs';
-const pageTitle = lang === 'en' ? SEO.title : 'SonoMyo | Ceník'
+const seo = getSeo('pricing', lang)
 
 const header = {
 		title: Astro.params.lang === 'en' ? 'Prices of our services:' : 'Ceník našich služeb:',
@@ -29,7 +24,7 @@ const header = {
 	}
 ---
 
-<Layout title={pageTitle} description={SEO.description}>
+<Layout title={seo.title} description={seo.description}>
 	<Hero title={header.title} text={header.text} />
 	<Price />
 </Layout>

@@ -23,16 +23,24 @@ type Props = {
 	ogImage?: string
 	noindex?: boolean
 	classes?: string
+	article?: {
+		title: string
+		description?: string
+		image?: string
+		author?: string
+		datePublished?: Date
+		dateModified?: Date
+	}
 }
 // Page Metadata
-const { title, description, ogImage, noindex, classes } = Astro.props
+const { title, description, ogImage, noindex, classes, article } = Astro.props
 // Page language (Czech is the default)
 const lang = Astro.params.lang === 'en' ? 'en' : 'cs'
 ---
 
 <!doctype html>
 <html lang={lang} class="scroll-animation mode-light relative">
-	<Header title={title} description={description} ogImage={ogImage} noindex={noindex} />
+	<Header title={title} description={description} ogImage={ogImage} noindex={noindex} article={article} />
 	<body
 		class:list={[
 			{ ['mode-' + `${configData.mode}`]: configData.mode },

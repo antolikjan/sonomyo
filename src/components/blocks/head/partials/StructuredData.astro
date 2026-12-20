@@ -1,0 +1,108 @@
+---
+// Structured data (schema.org JSON-LD)
+// ------------
+// Tells Google (and AI assistants) what SonoMyo is, where it is and what it offers,
+// so it can be shown for local searches like "myofunkční terapie Praha".
+import { contactLinks } from '../../../../config/contactLinks'
+import { socialLinks } from '../../../../config/socialLinks'
+
+type Props = {
+	lang: 'cs' | 'en'
+	title: string
+	description: string
+	pageUrl: string
+	article?: { title: string; description?: string; image?: string; author?: string; datePublished?: Date; dateModified?: Date }
+}
+const { lang, title, description, pageUrl, article } = Astro.props
+const site = (Astro.site ?? new URL('https://www.sonomyo.cz/')).toString().replace(/\/$/, '')
+
+const businessId = `${site}/#practice`
+const personId = `${site}/#tanja`
+
+const business = {
+	'@type': ['MedicalBusiness', 'LocalBusiness'],
+	'@id': businessId,
+	name: 'SonoMyo',
+	alternateName: lang === 'cs' ? 'SonoMyo – myofunkční terapie Praha' : 'SonoMyo – myofunctional therapy Prague',
+	description:
+		lang === 'cs'
+			? 'Praxe orální myofunkční terapie v Praze 9 pro děti i dospělé, jako jediná v ČR využívá ultrazvukový biofeedback.'
+			: 'Oral myofunctional therapy practice in Prague 9 for children and adults, the only one in Czechia using ultrasound biofeedback.',
+	url: `${site}/${lang}/`,
+	logo: `${site}/sonomyo_logo_cz.svg`,
+	image: `${site}/og-${lang}.jpg`,
+	telephone: contactLinks.phoneLabel.replace(/\s/g, ''),
+	email: contactLinks.email,
+	priceRange: '0–3000 CZK',
+	currenciesAccepted: 'CZK',
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: 'Zbuzkova 175/51',
+		addressLocality: 'Praha 9 – Vysočany',
+		addressRegion: 'Praha',
+		postalCode: '190 00',
+		addressCountry: 'CZ'
+	},
+	hasMap: contactLinks.map,
+	areaServed: [
+		{ '@type': 'City', name: lang === 'cs' ? 'Praha' : 'Prague' },
+		{ '@type': 'Country', name: lang === 'cs' ? 'Česká republika' : 'Czech Republic' }
+	],
+	availableLanguage: ['cs', 'en'],
+	knowsAbout:
+		lang === 'cs'
+			? ['orální myofunkční terapie', 'myofunkční terapie', 'ultrazvukový biofeedback', 'dýchání ústy', 'klidová poloha jazyka', 'logopedie', 'ortodontická podpora']
+			: ['oral myofunctional therapy', 'myofunctional therapy', 'ultrasound biofeedback', 'mouth breathing', 'tongue posture', 'speech therapy', 'orthodontic support'],
+	founder: { '@id': personId },
+	employee: { '@id': personId },
+	sameAs: socialLinks.filter((s) => s.name !== 'linkedin').map((s) => s.link)
+}
+
+const person = {
+	'@type': 'Person',
+	'@id': personId,
+	name: 'Tanja Kocjančič Antolík',
+	honorificSuffix: 'PhD',
+	jobTitle: lang === 'cs' ? 'Logopedka a certifikovaná myofunkční terapeutka' : 'Speech scientist and certified myofunctional therapist',
+	url: `${site}/${lang}/about/`,
+	image: `${site}/tanja_photo_new.png`,
+	worksFor: { '@id': businessId },
+	sameAs: socialLinks.filter((s) => s.name === 'linkedin').map((s) => s.link)
+}
+
+const website = {
+	'@type': 'WebSite',
+	'@id': `${site}/#website`,
+	url: `${site}/`,
+	name: 'SonoMyo',
+	inLanguage: ['cs', 'en'],
+	publisher: { '@id': businessId }
+}
+
+const webpage: Record<string, unknown> = {
+	'@type': article ? 'BlogPosting' : 'WebPage',
+	'@id': `${pageUrl}#page`,
+	url: pageUrl,
+	name: title,
+	description,
+	inLanguage: lang,
+	isPartOf: { '@id': `${site}/#website` },
+	about: { '@id': businessId }
+}
+if (article) {
+	Object.assign(webpage, {
+		headline: article.title,
+		image: article.image ? new URL(article.image, site + '/').toString() : `${site}/og-${lang}.jpg`,
+		author: { '@id': personId },
+		publisher: { '@id': businessId },
+		...(article.datePublished && { datePublished: article.datePublished.toISOString() }),
+		...((article.dateModified ?? article.datePublished) && {
+			dateModified: (article.dateModified ?? article.datePublished)!.toISOString()
+		})
+	})
+}
+
+const jsonLd = { '@context': 'https://schema.org', '@graph': [business, person, website, webpage] }
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

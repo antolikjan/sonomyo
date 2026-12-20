@@ -54,7 +54,7 @@ const {
           />
         )}
 
-        <h2 class="page-header__title" set:html={title} />
+        <h1 class="page-header__title" set:html={title} />
         <p class="page-header__text" set:html={text} />
       </header>
     </Col>
@@ -72,7 +72,7 @@ const {
 
 
 .page-header__title {
-  @apply text-center text-primary-700 dark:text-primary-400 mb-8;
+  @apply text-center text-primary-700 dark:text-primary-400 mb-8 text-3xl lg:text-5xl;
 }
 
 .page-header__text {

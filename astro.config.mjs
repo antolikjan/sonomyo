@@ -15,6 +15,12 @@ export default defineConfig({
     tailwind(),
     icon(),
     sitemap({
+              // Each page lists its Czech/English twin (hreflang) so Google
+              // shows the Czech page for Czech searches.
+              i18n: {
+                defaultLocale: 'cs',
+                locales: { cs: 'cs', en: 'en' },
+              },
               filter: (page) => {
                 // `page` is a full URL like "https://www.sonomyo.cz/en/about/"
                 const { pathname } = new URL(page);
