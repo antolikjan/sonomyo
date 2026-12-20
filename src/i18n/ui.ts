@@ -108,7 +108,7 @@ export const ui = {
       },
       blog : {
           'title': '<strong>SonoMyo</strong> Blog',
-          'text': 'Zůstaňte informovány. Všechny nejnovější informace ze světa myofunkční terapie a logopedie.'
+          'text': 'Zůstaňte informováni. Všechny nejnovější informace ze světa myofunkční terapie a logopedie.'
       }
   },
   en: {
